@@ -109,12 +109,22 @@ plan, approval, and trace.
 
 ### 2. Preserve Structure references
 
-ADRP implementation references should point to the architecture, policy,
-control, workflow, and agent artifacts used to materialise Intent. AERP can
-capture those files as `input`, `policy`, or `supporting` artifacts when they
-matter to an evidence claim.
+ASRP defines the gates and Evidence requirements that a ratified ADRP execution
+contract references. Keep the exact ADRP and ASRP fingerprints, manifest
+fingerprint, gate ID, and Evidence requirement ID when recording a governed
+gate result. AERP can capture architecture, policy, control, or workflow files
+as `input`, `policy`, or `supporting` artifacts when they matter to a claim.
+ISEE evaluates the bindings and the exact required result; AERP verifies
+record and artifact integrity, not whether a policy is satisfied in full.
 
 ### 3. Capture Evidence during Execution
+
+For manifest-declared local checks, ISEE can capture and verify assessment
+Evidence automatically. With the [opt-in Git hook](https://github.com/suuus/isee/blob/main/docs/REGULAR_COPILOT.md#opt-in-to-the-hook)
+in the ISEE 0.4.0 source CLI, Evidence reports on the staged snapshot. Reports
+and records are retained in the local Git directory under `isee/commit-runs/`,
+not added to the commit or substituted for CI Evidence. When verifying a hook
+record manually, use its retained snapshot as the artifact root.
 
 Create a record with an ADRP binding:
 
