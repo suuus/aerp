@@ -30,6 +30,15 @@ AERP evidence → exact ADRP record
 An evidence record does not change ADRP standing. Material evidence may prompt
 a new ADRP review, supersession, or revocation through the ADRP process.
 
+### Challenges in federated Intent
+
+A challenge to a decision is Evidence: an `assessment` (the decision was
+evaluated and found wanting) or `drift` (reality diverged from it) record whose
+`decision_bindings` pin the challenged ADRP fingerprint. The ruling is Intent:
+an ADRP `precedent` record that cites the Evidence in `ruling.challenge_refs` and
+may suspend the decision. AERP never suspends anything itself. See
+[ADRP Federated Intent](https://github.com/suuus/adrp/blob/main/docs/FEDERATION.md#8-challenges-and-evidence).
+
 ## in-toto
 
 `aerp export-intoto` produces an in-toto Statement:
