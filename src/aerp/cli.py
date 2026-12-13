@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 RECORD_SCHEMA_VERSION = "aerp-evidence-record/v1"
 BUNDLE_SCHEMA_VERSION = "aerp-evidence-bundle/v1"
 ADRP_SCHEMA_VERSION = "ape-decision-record/v1"
@@ -813,7 +813,6 @@ def command_verify(args: argparse.Namespace) -> dict[str, Any]:
         for result in verify_artifacts(record, root)
     ]
     valid = all(item["valid"] for item in artifact_results)
-    fail(valid or args.allow_missing_artifacts, "artifact verification failed")
     return {
         "kind": kind,
         "valid": valid,
@@ -1123,7 +1122,11 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "bundle-git-ape":
             emit(command_bundle_git_ape(args))
         elif args.command == "verify":
-            emit(command_verify(args))
+            report = command_verify(args)
+            # Always show the per-artifact report, so a failure says which artifact changed.
+            emit(report)
+            if not report["valid"] and not args.allow_missing_artifacts:
+                raise EvidenceError("artifact verification failed")
         elif args.command == "export-intoto":
             emit(command_export_intoto(args))
         elif args.command == "export-oscal":

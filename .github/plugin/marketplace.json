@@ -2,13 +2,13 @@
   "name": "aerp",
   "metadata": {
     "description": "The deterministic AERP Evidence record layer for the ISEE Framework.",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "plugins": [
     {
       "name": "aerp",
       "description": "Bind ISEE Evidence to exact ADRP Intent, executions, and outcomes.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "."
     }
   ]

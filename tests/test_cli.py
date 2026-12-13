@@ -145,11 +145,14 @@ class CliTest(unittest.TestCase):
             self.assertTrue(json.loads(stdout)["valid"])
 
             report.write_text('{"status":"failed"}\n', encoding="utf-8")
-            result, _, stderr = self.invoke(
+            result, stdout, stderr = self.invoke(
                 ["verify", str(output), "--artifact-root", str(root)]
             )
             self.assertEqual(result, 2)
             self.assertIn("artifact verification failed", stderr)
+            failed = json.loads(stdout)
+            self.assertFalse(failed["valid"])
+            self.assertEqual([item["valid"] for item in failed["artifacts"]], [False])
 
     def test_bind_creates_new_immutable_record(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

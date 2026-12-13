@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2026-12-13
+
+- `aerp verify` always prints its per-artifact report. When an artifact no
+  longer matches its recorded digest, the report shows which one, and the
+  command still exits 2 with "artifact verification failed".
+
 ## Unreleased
 
 - Position AERP as the durable Evidence record layer of the ISEE Framework.
